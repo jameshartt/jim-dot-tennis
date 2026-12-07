@@ -26,7 +26,7 @@
 #   BUNDLE_PORT_ON / BUNDLE_PORT_OFF  loopback ports (default 18743 / 18744)
 #   BUNDLE_APP_TAG                    local tag for the app image (default bundle-e2e)
 #   BUNDLE_SKIP_BUILD=1               reuse the images from the last run
-#   BUNDLE_PULL=1                     pull the four CourtHive images first
+#   BUNDLE_PULL=1                     pull the CourtHive, Caddy, Redis and Postgres images first
 #   BUNDLE_KEEP=1                     do not tear down (prints the project name)
 #   BUNDLE_NO_TEST=1                  bring the stack up, print its address, stop
 set -uo pipefail
@@ -61,9 +61,21 @@ if [ "${BUNDLE_SKIP_BUILD:-}" != 1 ]; then
   docker build -q -t "ghcr.io/jameshartt/jim-dot-tennis:${APP_TAG}" . >/dev/null || exit 1
   docker build -q -t "$RUNNER_IMAGE" -f Dockerfile.e2e . >/dev/null || exit 1
 fi
+# The other images the shipped compose file names (Caddy, Redis, Postgres). The
+# test override sets pull_policy: never on every service, so on a machine that
+# has never run the stack (a CI runner) these must be pulled here too.
+mapfile -t BASE_IMAGES < <(sed -n 's/^ *image: *\([a-z0-9./-]*:[A-Za-z0-9._-]*\) *$/\1/p' "$ROOT/deploy/docker-compose.yml" | sort -u)
 if [ "${BUNDLE_PULL:-}" = 1 ]; then
-  for img in "${COURTHIVE_IMAGES[@]}"; do docker pull -q "$img" >/dev/null || exit 1; done
+  for img in "${COURTHIVE_IMAGES[@]}" "${BASE_IMAGES[@]}"; do
+    docker pull -q "$img" >/dev/null || { echo "could not pull $img" >&2; exit 1; }
+  done
 fi
+for img in "${BASE_IMAGES[@]}"; do
+  docker image inspect "$img" >/dev/null 2>&1 || {
+    echo "missing image $img (set BUNDLE_PULL=1 to pull it)" >&2
+    exit 1
+  }
+done
 if [ "$MODE" != off ]; then
   for img in "${COURTHIVE_IMAGES[@]}"; do
     docker image inspect "$img" >/dev/null 2>&1 || {
