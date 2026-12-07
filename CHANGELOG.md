@@ -25,6 +25,30 @@ here. GitHub also generates a list of merged changes for each release; this file
 is the curated version that matters to operators. Moving from several versions
 back: read the Upgrade notes of every version in between.
 
+## [0.3.2] - 2026-12-07
+
+### Summary
+
+Dependency updates only. Nothing a club will notice changes.
+
+### Changed
+
+- The database library (modernc.org/sqlite) is updated from 1.62.0 to 1.63.0.
+
+The bundled set this version was tested with:
+
+| Part | Image |
+|---|---|
+| jim-dot-tennis | `ghcr.io/jameshartt/jim-dot-tennis:0.3.2` |
+| Tournament server | `ghcr.io/jameshartt/courthive-server:4.19.1-jdt.1` |
+| Identity service | `ghcr.io/jameshartt/courthive-hiveid:0.5.0-jdt.1` |
+| TMX | `ghcr.io/jameshartt/courthive-tmx:8.61.0-jdt.1` |
+| Public pages | `ghcr.io/jameshartt/courthive-public:1.23.7-jdt.1` |
+
+### Upgrade notes
+
+None: replace the image and restart.
+
 ## [0.3.1] - 2026-11-24
 
 ### Summary

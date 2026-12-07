@@ -11,12 +11,9 @@ name: Bundle smoke
 # CourtHive images from ghcr.io, which takes minutes and depends on images that
 # are published separately.
 #
-# STATUS: this workflow has never run. The four images
-#   ghcr.io/jameshartt/courthive-server, courthive-hiveid, courthive-tmx and
-#   courthive-public
-# are published (public) at the versions in deploy/docker-compose.yml. Before
-# relying on it: start it with "Run workflow" and read the
-# result before trusting the schedule.
+# STATUS: first passed on 2026-12-07. Until then every run failed at start-up
+# because only the four CourtHive images were pulled; the script now pulls
+# Caddy, Redis and Postgres as well (the test override never pulls).
 
 on:
   schedule:
