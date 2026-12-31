@@ -31,7 +31,7 @@ docker compose exec app ./jim-dot-tennis version
 later step.)
 
 You should see a line such as
-`jim-dot-tennis 0.4.1 (commit 3f9c1d2a7b4e, built 2026-12-31T15:12:44Z)`. The
+`jim-dot-tennis 0.5.0 (commit 3f9c1d2a7b4e, built 2026-12-31T15:12:44Z)`. The
 number after `jim-dot-tennis` is your version.
 
 Anyone can also see the version at `https://tennis.example.org/version`, and

@@ -1,8 +1,8 @@
 #!/bin/sh
 # Build the courthive-hiveid bundle image locally. Nothing is pushed.
 #
-#   ./build.sh                 build the pinned commit as 0.5.0-jdt.1
-#   ./build.sh <n>             same commit, image revision <n> (0.5.0-jdt.<n>)
+#   ./build.sh                 build the pinned commit as 0.5.2-jdt.1
+#   ./build.sh <n>             same commit, image revision <n> (0.5.2-jdt.<n>)
 #
 # To move to a newer upstream commit, change UPSTREAM_COMMIT and
 # UPSTREAM_VERSION below together (see README.md). The Dockerfile refuses to
@@ -11,8 +11,8 @@ set -eu
 cd "$(dirname "$0")"
 
 UPSTREAM_REPO=https://github.com/CourtHive/courthive-hiveid.git
-UPSTREAM_COMMIT=7931efa18ea9db3751859d73ef771e9cd970748c
-UPSTREAM_VERSION=0.5.0
+UPSTREAM_COMMIT=9839784f4ae386d92dbc113d1aa6a7ab7db3ed40
+UPSTREAM_VERSION=0.5.2
 IMAGE=ghcr.io/jameshartt/courthive-hiveid
 
 n="${1:-1}"

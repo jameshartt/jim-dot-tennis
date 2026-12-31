@@ -28,10 +28,10 @@ public tournament pages.
 
 | Component | Upstream | Bundled as | Our changes |
 |---|---|---|---|
-| Tournament server | CourtHive/competition-factory-server 4.19.1 | `ghcr.io/jameshartt/courthive-server` | None to the source. Build files only. |
-| Identity service | CourtHive/courthive-hiveid 0.5.0 | `ghcr.io/jameshartt/courthive-hiveid` | None. Built from the exact upstream commit; no fork. Build files live in `deploy/images/courthive-hiveid/`. |
-| TMX | CourtHive/TMX 8.61.0 | `ghcr.io/jameshartt/courthive-tmx` | Five small source changes (section 2). |
-| Public pages | CourtHive/courthive-public 1.23.7 | `ghcr.io/jameshartt/courthive-public` | Five small source changes (section 2). |
+| Tournament server | CourtHive/competition-factory-server 5.8.0 | `ghcr.io/jameshartt/courthive-server` | None to the source. Build files only. |
+| Identity service | CourtHive/courthive-hiveid 0.5.2 | `ghcr.io/jameshartt/courthive-hiveid` | None. Built from the exact upstream commit; no fork. Build files live in `deploy/images/courthive-hiveid/`. |
+| TMX | CourtHive/TMX 9.11.0 | `ghcr.io/jameshartt/courthive-tmx` | Five small source changes (section 2). |
+| Public pages | CourtHive/courthive-public 2.3.1 | `ghcr.io/jameshartt/courthive-public` | Five small source changes (section 2). |
 
 All four are MIT, copyright Charles Allen (CourtHive). MIT allows
 redistribution of built images; its condition is that the copyright notice and

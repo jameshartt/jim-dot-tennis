@@ -50,10 +50,10 @@ ARTIFACTS="$ROOT/tests/e2e/bundle/artifacts"
 
 COMPOSE_FILES=(-f "$ROOT/deploy/docker-compose.yml" -f "$ROOT/deploy/docker-compose.e2e.yml")
 COURTHIVE_IMAGES=(
-  "ghcr.io/jameshartt/courthive-server:4.19.1-jdt.1"
-  "ghcr.io/jameshartt/courthive-hiveid:0.5.0-jdt.1"
-  "ghcr.io/jameshartt/courthive-tmx:8.61.0-jdt.1"
-  "ghcr.io/jameshartt/courthive-public:1.23.7-jdt.1"
+  "ghcr.io/jameshartt/courthive-server:5.8.0-jdt.1"
+  "ghcr.io/jameshartt/courthive-hiveid:0.5.2-jdt.1"
+  "ghcr.io/jameshartt/courthive-tmx:9.11.0-jdt.1"
+  "ghcr.io/jameshartt/courthive-public:2.3.1-jdt.1"
 )
 
 if [ "${BUNDLE_SKIP_BUILD:-}" != 1 ]; then
