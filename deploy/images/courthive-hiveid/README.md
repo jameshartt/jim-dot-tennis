@@ -29,8 +29,8 @@ is changed. This is not an official CourtHive build.
 ## Build
 
 ```sh
-./build.sh        # ghcr.io/jameshartt/courthive-hiveid:0.5.0-jdt.1
-./build.sh 2      # same upstream commit, image revision 2 (0.5.0-jdt.2)
+./build.sh        # ghcr.io/jameshartt/courthive-hiveid:0.5.2-jdt.1
+./build.sh 2      # same upstream commit, image revision 2 (0.5.2-jdt.2)
 ```
 
 Build arguments (set by `build.sh`): `UPSTREAM_COMMIT` (full 40-character SHA),

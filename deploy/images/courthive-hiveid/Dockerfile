@@ -8,7 +8,7 @@
 #   UPSTREAM_COMMIT  full 40-character SHA of CourtHive/courthive-hiveid to build
 #   VERSION          image version, <upstream package.json version>-jdt.<n>
 #
-# No source change is needed at commit 7931efa1 (0.5.0): pnpm-workspace.yaml has
+# No source change is needed at commit 9839784f (0.5.2; first checked at 7931efa1, 0.5.0): pnpm-workspace.yaml has
 # no link:../ overrides and the lockfile installs from the npm registry with
 # --frozen-lockfile. The guard step below fails the build if a later commit
 # introduces link:/file:/portal: specifiers, rather than silently editing them.

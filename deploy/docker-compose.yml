@@ -70,7 +70,7 @@ name: jim-dot-tennis
 services:
   # The jim-dot-tennis app, from the published release image
   app:
-    image: ghcr.io/jameshartt/jim-dot-tennis:${JIM_DOT_TENNIS_VERSION:-0.4.1}
+    image: ghcr.io/jameshartt/jim-dot-tennis:${JIM_DOT_TENNIS_VERSION:-0.5.0}
     container_name: jim-dot-tennis
     restart: unless-stopped
     volumes:
@@ -114,7 +114,7 @@ services:
       - COURTHIVE_PG_PASSWORD=${COMPOSE_PROFILES:+${COURTHIVE_PG_PASSWORD:-}}
       # Recorded in each backup's manifest. Keep it the same as the
       # courthive-server image below.
-      - COURTHIVE_SERVER_IMAGE=${COMPOSE_PROFILES:+ghcr.io/jameshartt/courthive-server:${COURTHIVE_SERVER_VERSION:-4.19.1-jdt.1}}
+      - COURTHIVE_SERVER_IMAGE=${COMPOSE_PROFILES:+ghcr.io/jameshartt/courthive-server:${COURTHIVE_SERVER_VERSION:-5.8.0-jdt.1}}
     networks:
       - tennis-network
     healthcheck:
@@ -173,7 +173,7 @@ services:
   # which is always there, with no network. No container_name on purpose: the
   # name compose gives it never collides with another copy of the app.
   check-tournament-secrets:
-    image: ghcr.io/jameshartt/jim-dot-tennis:${JIM_DOT_TENNIS_VERSION:-0.4.1}
+    image: ghcr.io/jameshartt/jim-dot-tennis:${JIM_DOT_TENNIS_VERSION:-0.5.0}
     profiles: [tournaments]
     restart: "no"
     network_mode: none
@@ -280,7 +280,7 @@ services:
   #
   # Never start the tournament server with `--no-deps`: that skips this step.
   courthive-pre-upgrade:
-    image: ghcr.io/jameshartt/jim-dot-tennis:${JIM_DOT_TENNIS_VERSION:-0.4.1}
+    image: ghcr.io/jameshartt/jim-dot-tennis:${JIM_DOT_TENNIS_VERSION:-0.5.0}
     profiles: [tournaments]
     container_name: courthive-pre-upgrade
     restart: "no"
@@ -302,7 +302,7 @@ services:
       - COURTHIVE_PG_USER=${COMPOSE_PROFILES:+courthive}
       - COURTHIVE_PG_DATABASE=${COMPOSE_PROFILES:+courthive}
       - COURTHIVE_PG_PASSWORD=${COMPOSE_PROFILES:+${COURTHIVE_PG_PASSWORD:-}}
-      - COURTHIVE_SERVER_IMAGE=${COMPOSE_PROFILES:+ghcr.io/jameshartt/courthive-server:${COURTHIVE_SERVER_VERSION:-4.19.1-jdt.1}}
+      - COURTHIVE_SERVER_IMAGE=${COMPOSE_PROFILES:+ghcr.io/jameshartt/courthive-server:${COURTHIVE_SERVER_VERSION:-5.8.0-jdt.1}}
     command: ["./jim-dot-tennis", "tournaments", "pre-upgrade"]
     healthcheck:
       disable: true
@@ -312,7 +312,7 @@ services:
   # The tournament server (CourtHive competition-factory-server). Verifies
   # tokens with the public key only; the identity service signs them.
   courthive-server:
-    image: ghcr.io/jameshartt/courthive-server:${COURTHIVE_SERVER_VERSION:-4.19.1-jdt.1}
+    image: ghcr.io/jameshartt/courthive-server:${COURTHIVE_SERVER_VERSION:-5.8.0-jdt.1}
     profiles: [tournaments]
     container_name: courthive-server
     restart: unless-stopped
@@ -374,7 +374,7 @@ services:
   # It has no JWT_SECRET on purpose: with one, a missing private key would make
   # it sign weaker tokens instead of failing.
   courthive-hiveid:
-    image: ghcr.io/jameshartt/courthive-hiveid:${COURTHIVE_HIVEID_VERSION:-0.5.0-jdt.1}
+    image: ghcr.io/jameshartt/courthive-hiveid:${COURTHIVE_HIVEID_VERSION:-0.5.2-jdt.1}
     profiles: [tournaments]
     container_name: courthive-hiveid
     restart: unless-stopped
@@ -427,7 +427,7 @@ services:
   # Only its count line is shown: the script also lists the affected
   # addresses, which stay out of the logs.
   courthive-hash-passwords:
-    image: ghcr.io/jameshartt/courthive-hiveid:${COURTHIVE_HIVEID_VERSION:-0.5.0-jdt.1}
+    image: ghcr.io/jameshartt/courthive-hiveid:${COURTHIVE_HIVEID_VERSION:-0.5.2-jdt.1}
     profiles: [tournaments]
     container_name: courthive-hash-passwords
     restart: "no"
@@ -461,7 +461,7 @@ services:
   # nothing about it can reach the logs. A failure shows as this service
   # exiting with status 1 ("docker compose ps -a").
   courthive-service-account:
-    image: ghcr.io/jameshartt/courthive-server:${COURTHIVE_SERVER_VERSION:-4.19.1-jdt.1}
+    image: ghcr.io/jameshartt/courthive-server:${COURTHIVE_SERVER_VERSION:-5.8.0-jdt.1}
     profiles: [tournaments]
     container_name: courthive-service-account
     restart: "no"
@@ -491,7 +491,7 @@ services:
   # tournament pages at /public) into the volumes Caddy serves. They run on
   # every `docker compose up` and replace the files with the image's copy.
   tmx-content:
-    image: ghcr.io/jameshartt/courthive-tmx:${COURTHIVE_TMX_VERSION:-8.61.0-jdt.1}
+    image: ghcr.io/jameshartt/courthive-tmx:${COURTHIVE_TMX_VERSION:-9.11.0-jdt.1}
     profiles: [tournaments]
     container_name: courthive-tmx-content
     restart: "no"
@@ -503,7 +503,7 @@ services:
     network_mode: none
 
   public-content:
-    image: ghcr.io/jameshartt/courthive-public:${COURTHIVE_PUBLIC_VERSION:-1.23.7-jdt.1}
+    image: ghcr.io/jameshartt/courthive-public:${COURTHIVE_PUBLIC_VERSION:-2.3.1-jdt.1}
     profiles: [tournaments]
     container_name: courthive-public-content
     restart: "no"

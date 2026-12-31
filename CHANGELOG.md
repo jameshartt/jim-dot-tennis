@@ -25,11 +25,12 @@ here. GitHub also generates a list of merged changes for each release; this file
 is the curated version that matters to operators. Moving from several versions
 back: read the Upgrade notes of every version in between.
 
-## [0.4.1] - 2026-12-31
+## [0.5.0] - 2026-12-31
 
 ### Summary
 
-An optional setting for servers that have a public IPv6 address.
+The bundled tournament software moves to the latest CourtHive releases, and
+there is an optional setting for servers that have a public IPv6 address.
 
 ### Added
 
@@ -38,22 +39,42 @@ An optional setting for servers that have a public IPv6 address.
   domain has an `AAAA` record, every IPv6 visitor reaches the app from one
   internal address and they share one sign-in rate limit. Off by default.
 
+### Changed
+
+- Tournament server 4.19.1 to 5.8.0, identity service 0.5.0 to 0.5.2, TMX
+  8.61.0 to 9.11.0, public pages 1.23.7 to 2.3.1. The three larger steps are
+  CourtHive's move to version 8 of its competition library. The tournament
+  server changes how it stores tournaments and runs 20 database migrations
+  the first time it starts. The identity service now limits failed sign-ins
+  per account and per address.
+
 The bundled set this version was tested with:
 
 | Part | Image |
 |---|---|
-| jim-dot-tennis | `ghcr.io/jameshartt/jim-dot-tennis:0.4.1` |
-| Tournament server | `ghcr.io/jameshartt/courthive-server:4.19.1-jdt.1` |
-| Identity service | `ghcr.io/jameshartt/courthive-hiveid:0.5.0-jdt.1` |
-| TMX | `ghcr.io/jameshartt/courthive-tmx:8.61.0-jdt.1` |
-| Public pages | `ghcr.io/jameshartt/courthive-public:1.23.7-jdt.1` |
+| jim-dot-tennis | `ghcr.io/jameshartt/jim-dot-tennis:0.5.0` |
+| Tournament server | `ghcr.io/jameshartt/courthive-server:5.8.0-jdt.1` |
+| Identity service | `ghcr.io/jameshartt/courthive-hiveid:0.5.2-jdt.1` |
+| TMX | `ghcr.io/jameshartt/courthive-tmx:9.11.0-jdt.1` |
+| Public pages | `ghcr.io/jameshartt/courthive-public:2.3.1-jdt.1` |
 
 ### Upgrade notes
 
-None: replace the image and restart. Only if your domain has an `AAAA` record:
-add `NETWORK_IPV6=true` to `.env`, then run `docker compose down` followed by
-`docker compose up -d` (a plain restart does not remake the network). The site
-is off for about a minute.
+Take all the install files, as `docs/upgrade.md` shows: the tournament images
+are named in `docker-compose.yml`.
+
+If tournaments are switched on, this upgrade changes the tournament database
+and cannot be undone by going back to the old files. Before it starts the new
+tournament server the stack makes a `jim-dot-tennis-pre-upgrade-*` backup by
+itself; going back means restoring that backup with the previous version
+(`docs/backup-and-restore.md`). The first start takes a little longer while
+the migrations run.
+
+If tournaments are off, nothing extra: replace the image and restart.
+
+Only if your domain has an `AAAA` record: add `NETWORK_IPV6=true` to `.env`,
+then run `docker compose down` followed by `docker compose up -d` (a plain
+restart does not remake the network). The site is off for about a minute.
 
 ## [0.4.0] - 2026-12-31
 
