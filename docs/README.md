@@ -27,6 +27,7 @@ These four guides are also available inside the app.
 - [Match card import](admin_match_card_import.md) - importing results from the BHPLTA website
 - [Fixture generator](fixture_generator.md) - building next season's fixtures from the final tables
 - [Tournament software design](courthive_bundle_design.md) - how the bundled tournament software fits in
+- [Post-quantum readiness](post-quantum.md) - what is protected against future code-breaking, what is not yet, and the weekly check
 
 ## History
 
