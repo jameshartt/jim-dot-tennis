@@ -25,6 +25,36 @@ here. GitHub also generates a list of merged changes for each release; this file
 is the curated version that matters to operators. Moving from several versions
 back: read the Upgrade notes of every version in between.
 
+## [0.4.1] - 2026-12-31
+
+### Summary
+
+An optional setting for servers that have a public IPv6 address.
+
+### Added
+
+- `NETWORK_IPV6=true` in `.env` gives the stack's internal network IPv6, so
+  the app sees each IPv6 visitor's own address. Without it, on a server whose
+  domain has an `AAAA` record, every IPv6 visitor reaches the app from one
+  internal address and they share one sign-in rate limit. Off by default.
+
+The bundled set this version was tested with:
+
+| Part | Image |
+|---|---|
+| jim-dot-tennis | `ghcr.io/jameshartt/jim-dot-tennis:0.4.1` |
+| Tournament server | `ghcr.io/jameshartt/courthive-server:4.19.1-jdt.1` |
+| Identity service | `ghcr.io/jameshartt/courthive-hiveid:0.5.0-jdt.1` |
+| TMX | `ghcr.io/jameshartt/courthive-tmx:8.61.0-jdt.1` |
+| Public pages | `ghcr.io/jameshartt/courthive-public:1.23.7-jdt.1` |
+
+### Upgrade notes
+
+None: replace the image and restart. Only if your domain has an `AAAA` record:
+add `NETWORK_IPV6=true` to `.env`, then run `docker compose down` followed by
+`docker compose up -d` (a plain restart does not remake the network). The site
+is off for about a minute.
+
 ## [0.4.0] - 2026-12-31
 
 ### Summary

@@ -111,6 +111,10 @@ Leave any "TTL" setting at its default.
 
 Only add an `AAAA` record (an IPv6 address) if you know the server's IPv6
 address. A wrong `AAAA` record stops the site getting its security certificate.
+If you do add one, check the server really answers on that address (some
+providers hand out an IPv6 address that the server does not use until you
+switch it on), and set `NETWORK_IPV6=true` in `.env` (step 6), so the app
+sees each IPv6 visitor's own address.
 
 Changes can take from a few minutes to a few hours to spread. Check on your own
 computer:
@@ -213,8 +217,8 @@ You should see `Docker Compose version v2...` or higher.
 
 Each version of the app is a "release". The list is at
 <https://github.com/jameshartt/jim-dot-tennis/releases>. Note the version
-number of the latest one, for example `0.4.0` (the release is labelled
-`v0.4.0`; use the number without the `v`).
+number of the latest one, for example `0.4.1` (the release is labelled
+`v0.4.1`; use the number without the `v`).
 
 Make a folder for the app and download four files into it. In the second line,
 type the latest version number in place of `X.Y.Z`:
@@ -308,7 +312,7 @@ docker compose exec app ./jim-dot-tennis version
 
 You should see one line starting `jim-dot-tennis` and the version you
 downloaded, for example
-`jim-dot-tennis 0.4.0 (commit 3f9c1d2a7b4e, built 2026-12-31T15:12:44Z)`.
+`jim-dot-tennis 0.4.1 (commit 3f9c1d2a7b4e, built 2026-12-31T15:12:44Z)`.
 Once the site is open (step 9), anyone can also see the version at
 `https://tennis.example.org/version`.
 
