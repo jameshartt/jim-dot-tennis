@@ -1,0 +1,49 @@
+name: Post-quantum watch
+
+# Runs scripts/pq-watch.sh against one live site every week: the key exchange
+# and certificate chain it serves, what its SSH port offers, a few dated
+# reminders, and whether third parties that refused the post-quantum hybrid key
+# exchange have started to accept it. Read-only: it only opens connections from
+# outside. A failed run is the alarm (GitHub emails the repository owner about
+# failed scheduled runs). Background: docs/post-quantum.md.
+#
+# It does nothing until the repository variable PQ_WATCH_HOST is set (Settings,
+# Secrets and variables, Actions, Variables), so forks and clubs that do not
+# want it are not affected. No secrets are used. Optional variables:
+# PQ_WATCH_SSH_HOST ("none" skips SSH), PQ_WATCH_SSH_PORT.
+#
+# NOT a required check, and NOT part of ci.yml: it tests a live server, not the
+# code in a pull request.
+
+on:
+  schedule:
+    - cron: "41 5 * * 3" # Wednesdays, 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    name: Watch
+    if: vars.PQ_WATCH_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # This Alpine has OpenSSL 3.5 and OpenSSH 10, which the probes need; the
+    # runner's own OpenSSL may be older. Same pinned image as the Dockerfile.
+    container: alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+    steps:
+      - name: Install the probe tools
+        run: apk add --no-cache bash openssl openssh
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the watch
+        env:
+          PQ_WATCH_HOST: ${{ vars.PQ_WATCH_HOST }}
+          PQ_WATCH_SSH_HOST: ${{ vars.PQ_WATCH_SSH_HOST }}
+          PQ_WATCH_SSH_PORT: ${{ vars.PQ_WATCH_SSH_PORT }}
+          # The runners have no IPv6 route.
+          PQ_WATCH_IP: "4"
+        run: bash scripts/pq-watch.sh

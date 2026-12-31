@@ -25,6 +25,48 @@ here. GitHub also generates a list of merged changes for each release; this file
 is the curated version that matters to operators. Moving from several versions
 back: read the Upgrade notes of every version in between.
 
+## [0.4.0] - 2026-12-31
+
+### Summary
+
+Post-quantum readiness: the site certificate key moves to a stronger curve, and
+there is a weekly check you can switch on. Dependency updates.
+
+### Added
+
+- `docs/post-quantum.md`: what is protected against future code-breaking, what
+  cannot be yet, and who each remaining item waits on.
+- `scripts/pq-watch.sh` and the workflow `.github/workflows/pq-watch.yml`: a
+  read-only weekly check of a live site's key exchange, certificate chain and
+  SSH port. The workflow does nothing unless the repository variable
+  `PQ_WATCH_HOST` is set.
+
+### Changed
+
+- `deploy/Caddyfile` makes the site's certificate key on the P-384 curve
+  (`key_type p384`). The key exchange was already the post-quantum hybrid
+  X25519MLKEM768, which Caddy offers by default.
+- Go libraries: goldmark 1.8.7 to 1.8.8, golang.org/x/crypto 0.59.0 to 0.62.0,
+  golang.org/x/net 0.63.0 to 0.65.0, modernc.org/sqlite 1.63.0 to 1.64.0.
+- The image is built on Alpine 3.25 (was 3.24).
+
+The bundled set this version was tested with:
+
+| Part | Image |
+|---|---|
+| jim-dot-tennis | `ghcr.io/jameshartt/jim-dot-tennis:0.4.0` |
+| Tournament server | `ghcr.io/jameshartt/courthive-server:4.19.1-jdt.1` |
+| Identity service | `ghcr.io/jameshartt/courthive-hiveid:0.5.0-jdt.1` |
+| TMX | `ghcr.io/jameshartt/courthive-tmx:8.61.0-jdt.1` |
+| Public pages | `ghcr.io/jameshartt/courthive-public:1.23.7-jdt.1` |
+
+### Upgrade notes
+
+Take the new `Caddyfile` with the other install files, as `docs/upgrade.md`
+shows. Nothing else to do: your current certificate keeps working, and Caddy
+makes the new key by itself the next time it renews the certificate (within
+about two months). Going back to the previous version needs no extra step.
+
 ## [0.3.2] - 2026-12-07
 
 ### Summary

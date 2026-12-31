@@ -26,6 +26,14 @@
 #   /public           public tournament pages (public-content service)
 # The jim-dot-tennis session cookie never reaches CourtHive.
 
+# Global options. The site's own certificate key is made on the P-384 curve
+# (Caddy's default is P-256). Caddy already offers the post-quantum hybrid key
+# exchange X25519MLKEM768 by default, so there is nothing to switch on for that.
+# An existing certificate keeps its old key until Caddy next renews it.
+{
+	key_type p384
+}
+
 {$DOMAIN} {
 	# The public tournament pages ask for /api/rankings/... and link to
 	# /epixodic/ at the origin root. The bundle has neither service, and the app
